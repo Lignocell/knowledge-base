@@ -1,4 +1,4 @@
-﻿# JSON数据格式和Axios请求
+# JSON数据格式和Axios请求
 
 JSON (JavaScript Object Notation, JS 对象简称 是一种轻量级的数据交换格式。
 
@@ -97,8 +97,6 @@ public String index(){
 当出现循环引用时，会按照以下语法来解析：
 
 ![img](https://oss.itbaima.cn/internal/markdown/2023/08/14/MjO4awH3X1YnlmR.png)
-
-
 
 我们可以也直接创建一个实体类，将实体类转换为JSON格式的数据：
 

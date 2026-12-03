@@ -1,4 +1,4 @@
-﻿# Lombok
+# Lombok
 
 本次知识点讲解基于Java17。
 
@@ -27,8 +27,6 @@ public record Account(int id,String name,int age,String gender,String password){
 那么Lombok是如何做到一个注解就包揽了代码生成工作的呢？这里又要说到我们Java的编译过程，它可以分成三个阶段：
 
 ![img](https://oss.itbaima.cn/internal/markdown/2024/08/05/6HwkaOh9SJ7XCRm.png)
-
-
 
 1. 所有源文件会被解析成语法树。
 2. 调用注解处理器。如果注解处理器产生了新的源文件，新文件也要进行编译。
@@ -89,7 +87,8 @@ public class Account {
 我们接下来看看Getter注解的其他属性，首先是访问权限，默认下为public，但是有时候我们希望生成的权限为private，此时我们可以对其进行修改：
 
 - PUBLIC - public
-- PACKAGE- 相当于不添加任何访问权限关键字
+- PACKAGE
+- 相当于不添加任何访问权限关键字
 - PRIVATE-private
 - PROTECTED-protected
 - MODULE-仅限模块内使用，于package相同
@@ -200,7 +199,7 @@ public class Account{
     private final String name=initValue();
     
     private String initValue(){
-        System.out.printlin("我不希望在对象创建时就执行);
+        System.out.printlin("我不希望在对象创建时就执行");
         return "666";
     }
 }

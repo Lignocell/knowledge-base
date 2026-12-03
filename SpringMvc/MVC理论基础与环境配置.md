@@ -1,4 +1,4 @@
-﻿# MVC理论基础与环境配置
+# MVC理论基础与环境配置
 
 在Spring框架学习之后，我们将继续学习有关MVC给我们带来的便捷之处。
 
@@ -28,8 +28,6 @@ SpringMVC正是将这三者进行解耦，实现各干各的，更加细分对�
 
 ![image-20230219162053172](https://oss.itbaima.cn/internal/markdown/2023/02/19/4IucyfBKsLzASNJ.png)
 
-
-
 创建完成后会自动生成相关文件，但是还是请注意检查运行配置中的URL和应用程序上下文名称是否一致。
 
 然后，我们导入依赖：
@@ -41,8 +39,6 @@ SpringMVC正是将这三者进行解耦，实现各干各的，更加细分对�
     <version>6.2.10</version>
 </dependency>
 ```
-
-
 
 ### XML配置
 
@@ -121,8 +117,6 @@ public class HelloController {
 
 ![](https://oss.itbaima.cn/internal/markdown/2023/02/19/D1sAFePzj7d49VL.png)
 
-
-
 ### 注解配置
 
 如果，你希望完完全全丢弃xml配置，只使用注解进行开发，可以直接添加一个类，Tomcat会在类路径下实现ServletContainerInitializer接口的类，如果Tomcat找到了，就会用他来配置Servlet容器，Spring提供了这个接口的实现类SpringServletContainerInitializer , 通过@HandlesTypes(WebApplicationInitializer.class)设置，这个类反过来会查找实现WebApplicationInitializer 的类，并将配置的任务交给他们来完成，说了这么一堆，其实直接实现接口即可：
@@ -161,8 +155,6 @@ public class WebConfiguration {
 
 ![image-20230219170637540](https://oss.itbaima.cn/internal/markdown/2023/02/19/D1sAFePzj7d49VL.png)
 
-
-
 之后为了方便，我们就统一使用全注解形式编写。
 
 如果日志科技有报错无法显示Mvc相关的日志，请添加以下依赖：
@@ -183,4 +175,3 @@ public class WebConfiguration {
 添加后就可以正常打印日志了：
 
 ![image-20230630162821105](https://oss.itbaima.cn/internal/markdown/2023/06/30/7eti1wuU8Bd4RqZ.png)
-

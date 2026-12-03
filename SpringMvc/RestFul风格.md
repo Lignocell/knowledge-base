@@ -1,4 +1,4 @@
-﻿# RestFul风格
+# RestFul风格
 
 中文释义为表现层状态转换（名字挺高大上的），他不是一种标准，而是一种设计风格。
 
@@ -53,25 +53,25 @@ public class MainController {
 
     @RequestMapping(value = "/index/{id}", method = RequestMethod.GET)
     public String get(@PathVariable("id") String text){
-        System.out.println("获取用户，+text);
+        System.out.println("获取用户，"+text);
         return "index";
     }
 
     @RequestMapping(value = "/index", method = RequestMethod.POST)
     public String post(String username){
-        System.out.println("添加用户，+username);
+        System.out.println("添加用户，"+username);
         return "index";
     }
 
     @RequestMapping(value = "/index/{id}", method = RequestMethod.DELETE)
     public String delete(@PathVariable("id") String text){
-        System.out.println("删除用户，+text);
+        System.out.println("删除用户，"+text);
         return "index";
     }
 
     @RequestMapping(value = "/index", method = RequestMethod.PUT)
     public String put(String username){
-        System.out.println("修改用户，+username);
+        System.out.println("修改用户，"+username);
         return "index";
     }
 }

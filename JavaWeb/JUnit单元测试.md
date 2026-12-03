@@ -1,4 +1,4 @@
-﻿# jUnit单元测试
+# jUnit单元测试
 
 随着我们项目的逐渐变大，我们都是一边写一边测试，而测试的主要方法，就是启动main直接测试。但是，在很多情况下，我们的项目可能会很庞大，不可能每次都去完整的启动一个项目来测试某一个功能，这样显然会降低我们的开发效率，因此，我们需要使用的那远测试，帮助我们针对某一个功能单独运行代码进行测试，而不是启动整个项目，比如：
 ```java
@@ -11,13 +11,13 @@ public class Main{
     }
     
     private static void func1(){
-        System.out.println("我是第一个功能);
+        System.out.println("我是第一个功能");
     }
     private static void func1(){
-        System.out.println("我是第二个功能);
+        System.out.println("我是第二个功能");
     }
     private static void func1(){
-        System.out.println("我是第三个功能);
+        System.out.println("我是第三个功能");
     }
 }
 ```
@@ -129,7 +129,7 @@ public void test1(){
 我们同样也可以为本次断言添加一个message来助于我们快速了解是什么类型的测试结果出现了问题：
 
 ```java
-Assertions.assertEquals(14,c,"计算机结果验证);
+Assertions.assertEquals(14,c,"计算机结果验证");
 ```
 
 ![QQ_1725178634235](https://oss.itbaima.cn/internal/markdown/2024/09/01/MlftC67rANvuGao.png)
@@ -137,7 +137,7 @@ Assertions.assertEquals(14,c,"计算机结果验证);
 除了使用值进行比较之外，我们也可以直接对某个boolean类型的结果快速判断，使用`assertTrue`方法：
 
 ```java
-Assertions.assertTrue(14==c,"计算机结果验证);
+Assertions.assertTrue(14==c,"计算机结果验证");
 ```
 
 还有一个是两个相同对象的判断：
@@ -175,7 +175,7 @@ Assertions.assertAll("整体测试",
 ```java
 Assertions.assertThrows(IOException.class,()->{
     System.out.println(1/0);  //空指针异常
-},"此测试案例并未抛出指定异常)：
+}, "此测试案例并未抛出指定异常");
 ```
 
 ![image-20241115174848264](https://oss.itbaima.cn/internal/markdown/2024/11/15/VwkAoeGIzChBtq2.png)
@@ -204,14 +204,14 @@ public void test1(){
 @Test
 @EnabledOnOs(OS.MAC)
 public void test1(){
-    System.out.println("我只在MAC上执行);
+    System.out.println("我只在MAC上执行");
 }
 
 @Test
 @EnabledOnOs(OS.WINDOWS)
 //@DisabledOnOs(OS.MAC)与上一行同上
 public void test2(){
-    System.out.println("我只在WINDOWS下执行);
+    System.out.println("我只在WINDOWS下执行");
 }
 ```
 
@@ -253,7 +253,7 @@ public void test1(){
 @EnabledIfSystemProperty(named="os.arch",matches="aarch64");
 //其中matches参数支持正则表达式
 public void test1(){
-    System.out.println("我只在arm64架构下测试);
+    System.out.println("我只在arm64架构下测试");
 }
 ```
 
@@ -313,7 +313,7 @@ public void test1(){
 
 @BeforeAll  //使用BeforeAll必须为static方法
 public static void start(){
-    System.out.println("我是测试前必须要执行的工作);
+    System.out.println("我是测试前必须要执行的工作");
 }
 ```
 
@@ -324,7 +324,7 @@ public static void start(){
 ```java
 @BeforeEach  //使用BeforeEach不能为static方法
 public void start(){
-    System.out.println("我是测试前必须要执行的准备工作);
+    System.out.println("我是测试前必须要执行的准备工作");
 }
 ```
 

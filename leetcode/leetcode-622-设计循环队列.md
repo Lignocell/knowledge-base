@@ -18,9 +18,7 @@
 - `isEmpty()`: 检查循环队列是否为空。
 - `isFull()`: 检查循环队列是否已满。
 
- 
-
-**示例，*
+**示例：**
 
 ```
 MyCircularQueue circularQueue = new MyCircularQueue(3); // 设置长度为3
@@ -35,9 +33,7 @@ circularQueue.enQueue(4);  // 返回 true
 circularQueue.Rear();  // 返回 4
 ```
 
- 
-
-**提示，*
+**提示：**
 
 - 所有的值都在 0 到 1000 的范围内：
 - 操作数将在 1 到 1000 的范围内：
@@ -111,4 +107,3 @@ public:
     }
 }：
 ```
-

@@ -1,4 +1,4 @@
-﻿# 探讨Tomcat类加载机制
+# 探讨Tomcat类加载机制
 
 有关JavaWeb的内容，我们暂时学习到这里，在最后，我们看一下Tomcat是如何加载和运行我们的Web程序的。
 
@@ -17,7 +17,5 @@ Tomcat既要同时运行多个Web程序，又要实现不同应用程序的隔�
 难道Tomcat的开发团队没有考虑到这个问题吗：
 
 ![img](https://oss.itbaima.cn/internal/markdown/2023/03/06/4hTUmkSdJHsQcYb.jpg)
-
-
 
 实际上，WebAppClassLoader的加载机制是这样的：WebAppClassLoader 加载类的时候，绕开了AppClassLoader，直接先使用 ExtClassLoader 来加载类。这样的话，如果定义了同包同名的类，就不会被加载，而如果是自己定义 的类，由于该类并不是JDK内部或是扩展类，所有不会被加载，而是再次回到WebAppClassLoader进行加载，如果还失败，再使用AppClassloader进行加载。

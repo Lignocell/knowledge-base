@@ -12,19 +12,19 @@
 public class MainInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        System.out.println("我是处理之前，);
+        System.out.println("我是处理之前，");
         return true;   //只有返回true才会继续，否则直接结束
     }
 
     @Override
     public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
-        System.out.println("我是处理之后，);
+        System.out.println("我是处理之后，");
     }
 
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
       	//在DispatcherServlet完全处理完请求后被调用
-        System.out.println("我是完成之后，);
+        System.out.println("我是完成之后，");
     }
 }
 ```
@@ -66,7 +66,7 @@ public void addInterceptors(InterceptorRegistry registry) {
 ```java
 @RequestMapping("/index")
 public String index(){
-    System.out.println("我是处理，);
+    System.out.println("我是处理，");
     if(true) throw new RuntimeException("");
     return "index";
 }
@@ -90,18 +90,18 @@ public String index(){
 public class SubInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        System.out.println("二号拦截器：我是处理之前，);
+        System.out.println("二号拦截器：我是处理之前，");
         return true;
     }
 
     @Override
     public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler, ModelAndView modelAndView) throws Exception {
-        System.out.println("二号拦截器：我是处理之后，);
+        System.out.println("二号拦截器：我是处理之后，");
     }
 
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler, Exception ex) throws Exception {
-        System.out.println("二号拦截器：我是完成之后，);
+        System.out.println("二号拦截器：我是完成之后，");
     }
 }
 ```
@@ -173,5 +173,3 @@ public void addInterceptors(InterceptorRegistry registry) {
 一号拦截器：我是完成之后！
 二号拦截器：我是完成之后：
 ```
-
-

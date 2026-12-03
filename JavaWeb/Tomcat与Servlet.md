@@ -179,7 +179,7 @@ HttpServletResponse response=(HttpServletResponse)servletResponse;
 //设定内容类型以及编码格式（普通HTML文本用text/html，之后会讲文件传输）
 response.setHeader("Content-type","text/html;charset=UTF-8");
 //获取Writer直接写入内容
-response.getWriter().write("我是响应内容，);
+response.getWriter().write("我是响应内容，");
 //所有内容写入完成后，再发送给浏览器。
 ```
 
@@ -340,7 +340,7 @@ protected void doPost(HttpServletRequest req,HttpServletResponse resp) throws Se
             }
         }
     }else{
-        resp.getWriter.write("错误，您的表单数据不完整，);
+        resp.getWriter.write("错误，您的表单数据不完整，");
     }
 }
 ```
@@ -486,7 +486,7 @@ public class FileServlet extends HttpServlet{
             Part part = req.getPart("test-file");  //Part用于表示上传的文件，name属性填前端标签中的属性值
             IOUtils.copy(part.getInputStream(), stream);
             resp.setContentType("text/html;charset=UTF-8");
-            resp.getWriter().write("文件上传成功，);
+            resp.getWriter().write("文件上传成功，");
     }
   }
 ```
@@ -652,7 +652,7 @@ context.getRequestDispatcher("/time").forward(req, resp);
 
 ```java
 @WebServlet(value="/login" initParams={
-    @WebInitParam(name="test",value="我是一个默认的初始化参数);
+    @WebInitParam(name="test",value="我是一个默认的初始化参数");
 })
 ```
 

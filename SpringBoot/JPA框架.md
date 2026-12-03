@@ -12,8 +12,6 @@
 
 ![image-20230306224859664](https://oss.itbaima.cn/internal/markdown/2023/03/06/XaoLIPrjDKzO9Tx.png)
 
-
-
 不对吧，为什么Mybatis这么好用，这么强大，却只有10%的人喜欢呢？然而事实就是，在国外JPA几乎占据了主导地位，而Mybatis并不像国内那样受待见，所以你会发现，JPA都有SpringBoot的官方直接提供的starter，而Mybatis没有，直到SpringBoot 3才开始加入到官方模版中。
 
 那么，什么是JPA：
@@ -516,8 +514,8 @@ void test() {
     repository.findById(3).ifPresent(account -> {
         account.getScoreList().forEach(score -> {
             System.out.println("课程名称："+score.getSubject().getName());
-            System.out.println("得分，+score.getScore());
-            System.out.println("任课教师，+score.getSubject().getTeacher().getName());
+            System.out.println("得分，"+score.getScore());
+            System.out.println("任课教师，"+score.getSubject().getTeacher().getName());
         });
     });
 }

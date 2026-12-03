@@ -1,4 +1,4 @@
-﻿# JUL日志系统
+# JUL日志系统
 
 我们之前一直使用System.out.println来打印信息，但是，如果项目中存在大量的控制台输出语句，会显得很凌乱，而且日志不够细致，假如我们现在希望，项目只在debug的情况下打印某些日志，采用直接输出的方式就很难实现了，因此我们需要使用日志框架来规范化日志输出。
 
@@ -67,10 +67,10 @@ public static void main(String[] args){
 
 ```java
 Logger logger=Logger.getLogger(Main.class.getName());
-logger.log(Level.SEVERE,"严重的错误);
-logger.log(Level.WARNING,"警告的内容);
+logger.log(Level.SEVERE,"严重的错误");
+logger.log(Level.WARNING,"警告的内容");
 logger.log(Level.INFO, "普通的信息");
-logger.log(Level.CONFIG, "级别低于普通信息);
+logger.log(Level.CONFIG, "级别低于普通信息");
 ```
 
 打印后会发现，某些级别的日志，并没用在控制台打印。这其实是因为Logger默认情况下只会打印INFO级别以上的日志，而下面的日志会直接省略，我们可以通过配置进行调整。
@@ -330,7 +330,7 @@ Handler(Level defaultLevel, Formatter defaultFormatter,
 public class MyFormatter extends Formatter{
     @Override
     public String format(LogRecord record){
-        return "我是自定义日志格式;
+        return "我是自定义日志格式";
     }
 }
 ```
@@ -344,8 +344,6 @@ java.util.logging.ConsoleHandler.formatter=com.test.MyFomatter
 因此，我们也可以利用这些属性来编写一个类似于的SimpleFormatter的日志格式，比如这里包含类名、时间等，类似于下面图中的日志格式：
 
 ![QQ_1724781560808](https://oss.itbaima.cn/internal/markdown/2024/08/28/FWTolmRGuX2J1cU.png)
-
-
 
 我们来尝试编写一下：
 

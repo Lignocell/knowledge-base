@@ -97,8 +97,6 @@ public class HelloController {
 
 ![image-20230220150905300](https://oss.itbaima.cn/internal/markdown/2023/02/20/ru4pBgI75JZxG6F.png)
 
-
-
 我们在之前，使用Thymeleaf解析后端的一些数据时，需要通过Context进行传递，而使用SpringMVC之后，数据我们可以直接导向Model模型层进行提供：
 
 ```java
@@ -190,7 +188,7 @@ window.alert("欢迎来到GayHub全球最大同性交友网站
 
 最后访问页面，页面在加载时就会显示一个弹窗，这样我们就完成了最基本的页面配置。相比之前的方式，这样就简单很多了，直接避免了编写大量的Servlet来处理请求。
 
-##  @RequestMapping详解
+## @RequestMapping详解
 
 前面我们已经了解到，如何创建一个控制器来处理我们的请求，接着我们只需要在控制器添加一个方法用于处理我们对应的请求即可，之前我们需要完整的编写一个Servlet来实现，而现在我们只需要添加一个@RequestMapping就可以实现，此注解就是将请求和处理请求的方法建立一个映射关系，当收到请求时，可以根据映射关系来调动对应的请求处理方法，注解定义如下：
 
@@ -397,7 +395,7 @@ public class User{
 ```java
 @RequestMapping(value = "/index")
 public ModelAndView index(User user){
-    System.out.println("获取到cookie值为，+user);
+    System.out.println("获取到cookie值为，"+user);
     return new ModelAndView("index");
 }
 ```
@@ -411,7 +409,7 @@ public ModelAndView index(User user){
 ```java
 @RequestMapping("/index")
 public ModelAndView index(HttpServletResponse response,@CookieValue(value="test",required=false) String test){
-        System.out.println("获取到cookie值为，+test);
+        System.out.println("获取到cookie值为，"+test);
     response.addCookie(new Cookie("test", "lbwnb"));
     return new ModelAndView("index");
 }

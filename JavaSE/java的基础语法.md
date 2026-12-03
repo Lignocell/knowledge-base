@@ -81,20 +81,14 @@ Student，GoodStudent
    import java.util.Scanner;
    ```
 
-   
-
 2. 创建对象：表示我要开始使用这个类了。
 
    ```java
    Scanner sc=new Scanner(System.in);
    ```
 
-   
-
 3. 接收数据。
 
    ```java
    int i=sc.nextInt();
    ```
-
-

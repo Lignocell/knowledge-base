@@ -6,9 +6,7 @@
 
 给你一棵二叉树的根节点 `root` ，翻转这棵二叉树，并返回其根节点。
 
- 
-
-**示例 1，*
+**示例 1：**
 
 ![img](https://assets.leetcode.com/uploads/2021/03/14/invert1-tree.jpg)
 
@@ -17,7 +15,7 @@
 输出：[4,7,2,9,6,3,1]
 ```
 
-**示例 2，*
+**示例 2：**
 
 ![img](https://assets.leetcode.com/uploads/2021/03/14/invert2-tree.jpg)
 
@@ -26,7 +24,7 @@
 输出：[2,3,1]
 ```
 
-**示例 3，*
+**示例 3：**
 
 ```
 输入：root = []
@@ -55,4 +53,3 @@ public:
     }
 }
 ```
-

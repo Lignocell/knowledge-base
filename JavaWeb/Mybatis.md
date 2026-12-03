@@ -1,4 +1,4 @@
-﻿# Mybatis
+# Mybatis
 
 接下来，让我们学习Mybatis，该框架其实是基于JDBC，并且更加高效简洁的方式来和数据库进行交互。
 
@@ -28,7 +28,7 @@ xml文件本质上是一个配置文件。
 - 可以但不必须包含一个头部声明（主要用于设定编码格式）。
 - 所以标签必须成对出现，有些可以单独。
 - 区分大小写。
-- 标签中存在属性，属性的==值=由单引号或者双引号包括。
+- 标签中存在属性，属性的==值==由单引号或者双引号包括。
 
 xml文件也可以使用注释：
 
@@ -62,7 +62,7 @@ try {
     for (int i = 0; i < childNodes.getLength(); i++) {
         Node child = childNodes.item(i);
         if(child.getNodeType() == Node.ELEMENT_NODE)  //过滤换行符之类的内容，因为它们都被认为是一个文本节点
-            System.out.println(child.getNodeName() + "， +child.getFirstChild().getNodeValue());
+            System.out.println(child.getNodeName() + "，" +child.getFirstChild().getNodeValue());
         // 输出节点名称，也就是标签名称，以及标签内部的文本（内部的内容都是子节点，所以要获取内部的节点）
     }
 } catch (Exception e) {
@@ -93,8 +93,6 @@ https://mybatis.org/mybatis-3/zh_CN/getting-started.html，还是老规矩，我
 依赖变多之后，我们可以将其放到一个单独的文件夹，不然会很繁杂：
 
 ![QQ_1723452238551](https://oss.itbaima.cn/internal/markdown/2024/08/12/Y7ykK3idxSvUT1r.png)
-
-
 
 依赖导入完成后，我们就可以编写Mybatis的配置文件了（现在不是在Java代码中配置了，而是通过一个XML文件去配置，这样就使得硬编码的部分大大减少，项目后期打包成Jar运行不方便修复，但是通过配置文件，我们随时都可以去修改，就变得很方便了，同时代码量也大幅度减少，配置文件填写完成后，我们只需要关心项目的业务逻辑而不是如何去读取配置文件）我们按照官方文档给定的提示，在项目根目录下新建名为`mybatis-config.xml`的文件，并填写以下内容：
 
@@ -1104,8 +1102,6 @@ INSERT INTO user (name, age) VALUES ('小美', 17), ('小张', 18), ('小刘', 1
 ```
 
 ![QQ_1724060416443](https://oss.itbaima.cn/internal/markdown/2024/08/19/DRAt7hbdZizqpSk.png)
-
-
 
 通过使用动态SQL语句，我们基本上可以解决大部分的SQL查询和批量处理场景了。
 

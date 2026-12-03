@@ -34,7 +34,7 @@ try(ServerSocket server =new ServerSocket(1212)){
 
 ```java
 Socket s=server.accept();
-System.out.println("接受来自客户端的连接，+s.getInetAddress()+":"+s.getPort());
+System.out.println("接受来自客户端的连接，"+s.getInetAddress()+":"+s.getPort());
 //getInetAddress返回的是客户端的ip地址
 //getPort返回的是客户端的端口号
 ```
@@ -78,13 +78,13 @@ try(Socket socket=new Socket("localhost",1212)){
 ```java
  server.accept();//等待客户端连接
  Socket s=server.accept();
- System.out.println("接受来自客户端的连接，+s.getInetAddress()+":"+s.getPort());
+ System.out.println("接受来自客户端的连接，"+s.getInetAddress()+":"+s.getPort());
 
  InputStream in=s.getInputStream();
  int len=0;
  byte[] buffer=new byte[1024];
  while((len=in.read(buffer))>0){  //当客户端没有数据发送时，read会陷入阻塞状态
- System.out.println("接收到客户端数据，+new String(buffer,0,len));
+ System.out.println("接收到客户端数据，"+new String(buffer,0,len));
 ```
 
 接下来编写客户端这边，不断地读取控制台上的数据，不断向服务端发送数据：
@@ -96,7 +96,7 @@ try(Socket socket=new Socket("localhost",1212)){
 
             OutputStream os=socket.getOutputStream();
             while(true){
-                System.out.print("请输入要发送的数据，);
+                System.out.print("请输入要发送的数据，");
                 String data=sc.nextLine();
                 os.write(data.getBytes());
             }
@@ -220,8 +220,6 @@ try (DatagramSocket socket = new DatagramSocket();
 
 ![QQ_1721295794893](https://oss.itbaima.cn/internal/markdown/2024/07/18/wtQ43YDA7MjsUTC.png)
 
-
-
 这里简单介绍了一下UDP通信。
 
 ## 使用浏览器访问Socket服务器
@@ -246,15 +244,11 @@ try(ServerSocket server = new ServerSocket(8080)){
 
 ![QQ_1721298866890](https://oss.itbaima.cn/internal/markdown/2024/07/18/eQdhX6LrRwJbpTK.png)
 
-
-
 这正是我们之前说的HTTP协议对应的报文格式，可以看到当我们使用浏览器访问服务端时，浏览器会默认向我们的服务端发送一个GET请求，路径为根路径"/"，并且还包含了很多请求标头。
 
 但是此时我们会发现，浏览器会一直处于加载中状态：
 
 ![QQ_1721299010236](https://oss.itbaima.cn/internal/markdown/2024/07/18/REX4Q2Og8em1WGK.png)
-
-
 
 这是因为HTTP规定请求完成之后服务端需要给一个响应结果，所以说浏览器实际上一直在等待我们的服务端发送一个请求结果给它，但是我们这里没有做任何处理，所以说就会一直卡住。
 
@@ -288,7 +282,5 @@ try(ServerSocket server = new ServerSocket(8080)){
 此时我们使用Chrome浏览器再次访问服务端，就可以展示出我们返回的数据了：
 
 ![QQ_1721299638581](https://oss.itbaima.cn/internal/markdown/2024/07/18/CT3YFcXf5HOiPne.png)
-
-
 
 是不是感觉非常神奇，只需要返回给浏览器一个HTML代码，就成功以网站的形式打开了。这也是我们后续学习的主要方向，只不过使用Socket这种框架来编写网站，太过于原始了，尤其是对HTTP协议报文的处理上，自己写太过麻烦了，后面我们会学习各种Web服务端，它们是专用于网站服务器的程序，我们就能快速编写更加高级的Web应用程序。

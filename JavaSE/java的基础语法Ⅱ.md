@@ -1,4 +1,4 @@
-﻿# java的基础语法
+# java的基础语法
 
 ---
 
@@ -120,7 +120,7 @@ public static int fn(double a)
 
 构成重载
 
-如果二者在==不同的方法内，则不构成重载。
+如果二者在==不同的方法内==，则不构成重载。
 
 ```java
 public static void fn(int a,double b)
@@ -138,4 +138,3 @@ public static void fn(double a,int b)
 #### 引用数据类型：
 
 任何将数据开辟到堆区的，都是引用数据类型，自己空间中存储的是地址值。赋值给其他变量的是地址值。
-

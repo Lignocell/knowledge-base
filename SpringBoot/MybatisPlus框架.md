@@ -8,12 +8,17 @@
 官方网站地址：[https://baomidou.com](https://baomidou.com/)，该框架是由国人编写的。
 MybatisPlus有以下特性：
 
-- **无侵入*：只做增强不做改变，引入它不会对现有工程产生影响，如丝般顺滑
+- **无侵入**：只做增强不做改变，引入它不会对现有工程产生影响，如丝般顺滑
 - **损耗小**：启动即会自动注入基础CURD，性能基本无损耗，直接面向对象操作
-- **强大的CRUD 操作**：内置通用 Mapper、通用 Service，仅仅通过少量配置即可实现单表大部分CRUD 操作，更有强大的条件构造器，满足各类使用需求- **支持 Lambda 形式调用**：通过 Lambda 表达式，方便的编写各类查询条件，无需再担心字段写错- **支持主键自动生成**：支持多达4 种主键策略（内含分布式唯一 ID 生成器- Sequence），可自由配置，完美解决主键问题
+- **强大的CRUD 操作**：内置通用 Mapper、通用 Service，仅仅通过少量配置即可实现单表大部分CRUD 操作，更有强大的条件构造器，满足各类使用需求
+- **支持 Lambda 形式调用**：通过 Lambda 表达式，方便的编写各类查询条件，无需再担心字段写错
+- **支持主键自动生成**：支持多达4 种主键策略（内含分布式唯一 ID 生成器
+- Sequence），可自由配置，完美解决主键问题
 - **支持 ActiveRecord 模式**：支持ActiveRecord 形式调用，实体类只需继承 Model 类即可进行强大的 CRUD 操作
-- **支持自定义全局通用操作**：支持全局通用方法注入，Write once, use anywhere ，- **内置代码生成器*：采用代码或者Maven 插件可快速生成Mapper、Model、Service、Controller 层代码，支持模板引擎，更有超多自定义配置等您来使用- **内置分页插件**：基于MyBatis 物理分页，开发者无需关心具体操作，配置好插件之后，写分页等同于普通List 查询
-- **分页插件支持多种数据库*：支持MySQL、MariaDB、Oracle、DB2、H2、HSQL、SQLite、Postgre、SQLServer 等多种数据库
+- **支持自定义全局通用操作**：支持全局通用方法注入，Write once, use anywhere ，
+- **内置代码生成器**：采用代码或者Maven 插件可快速生成Mapper、Model、Service、Controller 层代码，支持模板引擎，更有超多自定义配置等您来使用
+- **内置分页插件**：基于MyBatis 物理分页，开发者无需关心具体操作，配置好插件之后，写分页等同于普通List 查询
+- **分页插件支持多种数据库**：支持MySQL、MariaDB、Oracle、DB2、H2、HSQL、SQLite、Postgre、SQLServer 等多种数据库
 - **内置性能分析插件**：可输出 SQL 语句以及其执行时间，建议开发测试时启用该功能，能快速揪出慢查询
 - **内置全局拦截插件**：提供全局delete 。update 操作智能分析阻断，也可自定义拦截规则，预防误操作
 
@@ -21,6 +26,7 @@ MybatisPlus有以下特性：
 ![framework](https://oss.itbaima.cn/internal/markdown/2023/07/21/fwAQGv43HdRnyI7.jpg)
 
 ## 快速上手
+
 跟之前一样，先添加依赖：
 
 ```xml
@@ -48,9 +54,12 @@ spring:
 然后是实体类，可以直接映射到数据库的表（与JPA差不多）：
 ```java
 @Data
-@TableName("user")  //对应的表名public class User {
-    @TableId(type = IdType.AUTO)   //对应的主键    int id;
-    @TableField("name")   //对应的字段    String name;
+@TableName("user")  //对应的表名
+public class User {
+    @TableId(type = IdType.AUTO)   //对应的主键
+    int id;
+    @TableField("name")   //对应的字段
+    String name;
     @TableField("email")
     String email;
     @TableField("password")
@@ -85,9 +94,8 @@ class DemoApplicationTests{
 
 ![image-20230721133315171](https://oss.itbaima.cn/internal/markdown/2023/07/21/R7fhN5UtAOPFe4M.png)
 
-
-
 后续的板块我们将详细介绍它的使用方式。
+
 ## 条件构造器
 
 ### 复杂查询
@@ -96,7 +104,8 @@ class DemoApplicationTests{
 ```java
 @Test
 void contextLoads(){
-    QueryWrapper<User>wrapper=new QueryWrapper<>();  //复杂查询可以使用QueryWrapper来完成    wrapper
+    QueryWrapper<User>wrapper=new QueryWrapper<>();  //复杂查询可以使用QueryWrapper来完成
+    wrapper
         .select("id","name","email","password")  //可以自定义选择哪些字段，意义是返回选择的字段        .ge("id",2)  //选择判断id大于等于2的所有数据        .orderByDesc("id");  //根据id字段进行降序排序
      System.out.println(mapper.selectList(wrapper));   //Mapper同样支持使用QueryWrapper进行查询
 }
@@ -119,6 +128,7 @@ mybatis-plus:
 ![image-20230721160951500](https://oss.itbaima.cn/internal/markdown/2023/07/21/FxOfrnERhVPi8tu.png)
 
 ### 批处理
+
 我们也可以完成批处理操作：
 ```java
 @Test
@@ -141,7 +151,8 @@ public class MybatisConfiguration{
     @Bean
     public MybatisPlusInterceptor paginationInterceptor(){
         MybatisPlusInterceptor interceptor=new MybatisPlusInterceptor();
-        //添加分页拦截器到MybatisPlusInterceptor中        interceptor.addInnerInterceptor(new PaginationInnerInterceptor(DbType.MYSQL));
+        //添加分页拦截器到MybatisPlusInterceptor中
+        interceptor.addInnerInterceptor(new PaginationInnerInterceptor(DbType.MYSQL));
         return interceptor;
     }
 }
@@ -154,7 +165,9 @@ public class MybatisConfiguration{
 void contextLoads(){
     //这里我们将用户分两页，并获取第一页的数据
     Page<User>page=mapper.selectPage(Page.of(1,2),Wrappers.emptyWrapper());
-    //Page.of(1,2)  1表示要查询的页码（页码从1开始而不是），2表示每页显示2条数据    //Wrappers.emptyWrapper()表示不设置任何查询条件    System.out.println(page.getRecords());  //提取当前页的具体数据	
+    //Page.of(1,2)  1表示要查询的页码（页码从1开始而不是），2表示每页显示2条数据
+    //Wrappers.emptyWrapper()表示不设置任何查询条件
+    System.out.println(page.getRecords());  //提取当前页的具体数据
 }
 ```
 
@@ -177,7 +190,8 @@ void contextLoads(){
 ```
 
 update支持两种更新方式：
-- 传实体类对象+条件构造器（用实体类的属性指定要更新的字段），下面代码作为示例。- 传null+条件构造器（这里传null表示不通过实体类指定更新字段，所有更新条件都以wrapper为准），也就是上面代码。
+- 传实体类对象+条件构造器（用实体类的属性指定要更新的字段），下面代码作为示例。
+- 传null+条件构造器（这里传null表示不通过实体类指定更新字段，所有更新条件都以wrapper为准），也就是上面代码。
 ```java
 // 传实体类 + 条件构造器
 @Test
@@ -204,6 +218,7 @@ void contextLoads() {
 ```
 
 不过感觉可读性似乎没有不用Lambda高啊。
+
 ## 接口基本操作
 
 虽然使用MybatisPlus提供的BaseMapper已经很方便了，但是我们的业务中，实际上很多时候都是一样的工作，都是简单用底层的Mapper做一个简单的事情，那么我们干脆将Service做个模板，MybatisPlus为我们提供了很方便的CRUD接口，直接实现了各种业务都会用到的增删改查操作。
@@ -226,14 +241,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 使用起来也很方便，整合了超多方法：
 ![image-20230721181359616](https://oss.itbaima.cn/internal/markdown/2023/07/21/l5Vkb9dgtJcyL4R.png)
 
-
-
 比如我们想批量插入一组用户数据到数据库中：
 ```java
 @Test
 void contextLoads{
     List<User>user=List.of(new User("xx"),new User("yy"));
-    //预设方法中已经支持批量保存了，这相比我们直接用for效率高不少    serivce.saveBatch(user);
+    //预设方法中已经支持批量保存了，这相比我们直接用for效率高不少
+    serivce.saveBatch(user);
 }
 ```
 

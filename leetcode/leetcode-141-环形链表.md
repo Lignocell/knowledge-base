@@ -8,9 +8,7 @@
 
 *如果链表中存在环* ，则返回 `true` 。否则，返回`false` 。
 
- 
-
-**示例 1，*
+**示例 1：**
 
 ![img](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/07/circularlinkedlist.png)
 
@@ -20,7 +18,7 @@
 解释：链表中有一个环，其尾部连接到第二个节点。
 ```
 
-**示例 2，*
+**示例 2：**
 
 ![img](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/07/circularlinkedlist_test2.png)
 
@@ -30,7 +28,7 @@
 解释：链表中有一个环，其尾部连接到第一个节点。
 ```
 
-**示例 3，*
+**示例 3：**
 
 ![img](https://assets.leetcode-cn.com/aliyun-lc-upload/uploads/2018/12/07/circularlinkedlist_test3.png)
 

@@ -1,14 +1,16 @@
 # IoC容器技术
+
 在学习了JavaSE与JavaWeb之后，我们接着来学习Spring框架来进一步搭建我们的知识体系，来简化和规范我们的Java开发。
 Spring就是这样一个框架：
 
 （文档：https://docs.spring.io/spring-framework/docs/6.0.10/reference/html/core.html#spring-core）
-它就是为了简化开发而生，它是轻量级的*IoC**和*AOP**的容器框架，主要是针对*Bean**的生命周期进行管理的轻量级容器，并且它的生态已经发展得极为庞大。
-那么，首先一问，什么是**IoC**和*AOP**，什么又是*Bean**呢？不要害怕，这些概念只是听起来满满的高级感，实际上没有多高级（很多东西都是这样，名字听起来很牛，实际上只是一个很容易理解的东西）
+它就是为了简化开发而生，它是轻量级的**IoC**和**AOP**的容器框架，主要是针对**Bean**的生命周期进行管理的轻量级容器，并且它的生态已经发展得极为庞大。
+那么，首先一问，什么是**IoC**和**AOP**，什么又是**Bean**呢？不要害怕，这些概念只是听起来满满的高级感，实际上没有多高级（很多东西都是这样，名字听起来很牛，实际上只是一个很容易理解的东西）
 
 ## IoC容器基础
 
 Spring框架的最核心就是IoC容器，它是我们开启Spring学习的第一站。
+
 ## IoC理论介绍
 
 在我们之前的Web应用程序中，整个程序其实是依靠各个部分相互协作，共同构成了一个系统；比如，图书管理系统中要展示借阅信息列表，那么首先要使用Servlet进行请求和响应的数据处理，然后请求的数据全部交给Service来处理，当Service需要在数据库中获取数据时，需要向对应的Mapper来发起请求。
@@ -67,6 +69,7 @@ class D implements Service{}
 
 这样，即使我们的底层实现类发生了修改，也不会导致与其相关联的类出现错误，而进行大面积修改，通过定义抽象+容器管理的形式，我们就可以将原有的强关联解除。
 高内聚，低耦合，是现代软件开发的设计目标，而Spring框架给我们提供了这样的一个IoC容器进行对象的管理，一个由Spring IoC容器实例化、组装和管理的对象，我们称其为 **Bean**。
+
 ## 第一个Spring项目
 
 首先，一定要明确，使用Spring首要目的是对软件项目进行解耦，==不是为了简化代码==。通过它，就可以更好地对我们的Bean进行管理，这一部分我们体验一下Spring的基本使用。
@@ -127,7 +130,8 @@ Spring是一个非入侵式的框架，就像一个工具库一样，它可以�
 Spring为我们提供了一个IoC容器，用于去存放我们使用的对象，我们可以将对象交给IoC容器进行管理；当我们使用对象时，就可以向IoC容器去索要，并由它决定给我们哪一个对象；而我们如果需要使用Spring为我们提供的对象，那么就需要创建一个应用程序上下文，它代表的就是IoC容器，它会负责实例化、配置和组装Bean：
 ```java
 public class void main(String[] args){
-    //ApplicationContext是应用程序上下文的顶层接口，有很多实现，这里我们介绍第一种    //因为这里使用的是XML配置文件（后面还有一种方式），所以用 ClassPathXml...
+    //ApplicationContext是应用程序上下文的顶层接口，有很多实现，这里我们介绍第一种
+    //因为这里使用的是XML配置文件（后面还有一种方式），所以用 ClassPathXml...
     ApplicationContext context=new ClassPathXmlApplicationContext("applicationContext.xml");
 }
 ```
@@ -138,7 +142,8 @@ public class void main(String[] args){
 ```java
 public static void main(String[] args){
     ApplicationContext context=new ClassPathXmlApplicationContext("applicationContext.xml");
-    Student ss=(Student)context.getBean("student");  //使用getBean方法来获取对应的对象。    student.hello();
+    Student ss=(Student)context.getBean("student");  //使用getBean方法来获取对应的对象。
+    student.hello();
 }
 ```
 
@@ -281,6 +286,7 @@ System.out.println(student1==student2);
 ```
 
 这样就可以保证Bean的加载顺序了。
+
 ## 依赖注入
 
 依赖注入是一种设计模式，也是Spring框架的核心概念之一，现在我们已经了解了如何注册和使用一个Bean，但是这样还不够，还记得我们之前怎么说的吗，消除类之间的强关联吗：
@@ -298,7 +304,7 @@ public interface Teacher{
 public class ArtTeacher implements Teacher{
     @Override
     public void teach() {
-        System.out.println("我是美术老师，我教你画画，);
+        System.out.println("我是美术老师，我教你画画，");
     }
 }
 ```
@@ -307,7 +313,7 @@ public class ArtTeacher implements Teacher{
 public class ProgramTeacher implements Teacher{
     @Override
     public void teach() {
-        System.out.println("我是编程老师，我教你学Golang，);
+        System.out.println("我是编程老师，我教你学Golang，");
     }
 }
 ```
@@ -316,7 +322,8 @@ public class ProgramTeacher implements Teacher{
 ```java
 public class Student {
     private Teacher teacher = new ArtTeacher();   
-  	//在以前，如果我们需要制定哪个老师教我们，直接new创建对应的对象就可以了    public void study(){
+    //在以前，如果我们需要制定哪个老师教我们，直接new创建对应的对象就可以了
+    public void study(){
         teacher.teach();
     }
 }
@@ -414,12 +421,12 @@ public class Student{
 public class Student {
     private final String name;
     public Student(String name){
-        System.out.println("我是一号构造方法);
+        System.out.println("我是一号构造方法");
         this.name = name;
     }
 
     public Student(int age){
-        System.out.println("我是二号构造方法);
+        System.out.println("我是二号构造方法");
         this.name = String.valueOf(age);
     }
 }
@@ -478,7 +485,9 @@ public class Student {
 ```
 
 至此，我们就已经完成了两种依赖注入的学习：
-- Setter依赖注入：通过成员属性对应的set方法完成注入。- 构造方法依赖注入：通过构造方法完成注入。
+- Setter依赖注入：通过成员属性对应的set方法完成注入。
+- 构造方法依赖注入：通过构造方法完成注入。
+
 ## 自动装配 
 
 在之前的学习中，如果我们想使用依赖注入的话，我们需要property参数进行配置：
@@ -518,6 +527,7 @@ autowire属性有两个值，一个是byName，一个是byType，顾名思义，
 ```
 
 ## 生命周期与继承
+
 除了修改构造方法，我们也可以为Bean指定初始化方法和销毁方法，以便在对象创建和销毁时执行一些其他的任务：
 ```java
 public void init(){
@@ -620,9 +630,8 @@ public class ArtStudent {
 
 ![image-20221123141221259](https://oss.itbaima.cn/internal/markdown/2022/11/23/KzSUJXa4jBfO9rd.png)
 
-
-
 这样，即使Bean没有配置某项属性，但是只要在最外层编写了默认配置，那么同样会生效，除非Bean自己进行配置覆盖掉默认配置。
+
 ## 工厂模式与工厂Bean
 
 前面我们介绍了IoC容器的Bean的创建机制。默认情况下，容器会调用默认情况下的构造方法进行创建，但是在有些时候，我们可能不希望外界使用类的构造方法完成对象创建，比如在工厂方法设计模式（JAVA设计模式）中我们更希望Spring不要直接利用反射机制通过构造方法创建Bean对象，而是利用反射机制先找到对应的工厂类，然后利用工厂类生成需要的Bean对象：（换个说法来讲，工厂类 Bean 是“被 Spring 管理的、专门用来生产其他Bean 的对象”。）
@@ -656,8 +665,6 @@ public class StudentFactory {
 
 ![image-20221123143347376](https://oss.itbaima.cn/internal/markdown/2022/11/23/l8HzN7Rwthqrim5.png)
 
-
-
 这里有一个误区，千万不要认为是我们注册了StudentFactory这个Bean，class填写这个类只是为了告诉Spring我们的工厂方法在哪个位置，真正注册的是工厂方法提供的东西。
 可以发现，当我们采用工厂模式后，我们就无法再通过配置文件对Bean进行依赖注入等操作了，而是只能在工厂方法中完成，这似乎与Spring的设计理念背道而驰：
 当然，可能某些工厂类需要构造出对象之后才能使用，我们也可以将某个工厂类直接注册为工厂Bean：
@@ -684,8 +691,6 @@ public class StudentFactory {
 注意，使用factory-bean之后，不再要求指定class，我们可以直接使用了：
 ![image-20221123164134470](https://oss.itbaima.cn/internal/markdown/2022/11/23/ih1Af7xBdX3ebaG.png)
 
-
-
 此时可以看到，工厂方法上同样有了图标，这种方式，由于工厂类被注册为Bean，此时我们就可以在配置文件中为工厂Bean配置依赖注入等内容了。
 这里还有一个很细节的操作，如果我们想获取工厂Bean为我们提供的Bean，可以直接输入工厂Bean的名称，这样不会得到工厂Bean的实例，而是工厂Bean生产的Bean的实例：
 
@@ -699,7 +704,9 @@ StudentFactory bean = (StudentFactory) context.getBean("&studentFactory");
 ```
 
 又是一个小细节。
+
 ## 使用注解
+
 前面我们已经完成了大部分的配置学习，但是我们发现，使用配置文件进行配置，貌似有点累了，因为当一个项目非常庞大时，需要配置大量的文件，我们能否有一种更加高效的方法省去配置呢？有的兄弟有的，就是注解。
 那么，现在我们删除xml配置文件，看看如何使用注解。
 ```java
@@ -780,7 +787,10 @@ public class MainConfiguration{
 
 ```java
 @Bean
-@Lazy(true)     //对应lazy-init属性@Scope("prototype")    //对应scope属性@DependsOn("teacher")    //对应depends-on属性public Student student(){
+@Lazy(true)     //对应lazy-init属性
+@Scope("prototype")    //对应scope属性
+@DependsOn("teacher")    //对应depends-on属性
+public Student student(){
     return new Student();
 }
 ```
@@ -816,7 +826,8 @@ public class MainConfiguration {
 
 ```java
 public class Student {
-    @Autowired   //使用此注解来进行自动装配，由IoC容器自动为其赋值    private Teacher teacher;
+    @Autowired   //使用此注解来进行自动装配，由IoC容器自动为其赋值
+    private Teacher teacher;
 }
 ```
 
@@ -865,12 +876,12 @@ public class Student {
 ```java
 @PostConstruct
 public void init(){
-    System.out.println("我是初始化方法);
+    System.out.println("我是初始化方法");
 }
 
 @PreDestroy
 public void destroy(){
-    System.out.println("我是销毁方法);
+    System.out.println("我是销毁方法");
 }
 ```
 
@@ -882,8 +893,6 @@ context.close();
 ```
 
 ![image-20221123225232979](https://oss.itbaima.cn/internal/markdown/2022/11/23/wXRuAjVF2ykCOJ4.png)
-
-
 
 可以看到效果是完全一样的，这些注解都是jakarta.annotation提供的，有关Spring和JakartaEE的渊源，还请各位小伙伴自行了解。
 前面我们介绍了使用@Bean来注册Bean，但是实际上我们发现，如果只是简单将一个类作为Bean的话，这样写还是不太方便，因为都是固定模式，就是单纯的new一个对象出来，能不能像之前一样，让容器自己反射获取构造方法去生成这个对象呢？

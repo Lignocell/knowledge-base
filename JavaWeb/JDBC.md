@@ -22,7 +22,7 @@ public static void main(String[] args){
 要访问一个数据库，第一步肯定是创建一个新的连接，我们可以通过DriverManager来创建一个新的数据库连接：
 
 ```java
-try(Connection connection=DriverManager.getConnection("连接url","用户名,"密码")){
+try(Connection connection=DriverManager.getConnection("连接url","用户名","密码")){
     
 }catch(SQLException e){
     e.printStackTrace();
@@ -185,7 +185,7 @@ System.out.println("数据库驱动 " + meta.getCatalogTerm());
 我们也可以使用Connection对象获取一些连接上的信息，比如：
 
 ```java
-System.out.println("当前选择的数据库，+connection.getCatalog());
+System.out.println("当前选择的数据库，"+connection.getCatalog());
 ```
 
 ```java
@@ -198,7 +198,7 @@ System.out.println("数据库超时时间："+connection.getNetworkTimeout()+"ms
 //读已提交=2
 //可重复读=4
 //序列化=8
-System.out.println("事务隔离级别，+connection.getTransactionIsolantion());
+System.out.println("事务隔离级别，"+connection.getTransactionIsolantion());
 ```
 
 我们来看statement对象，它是执行SQL语句的关键，它用于执行静态SQL语句并返回其生成结果的对象。
@@ -267,7 +267,7 @@ long executeLargeUpdate(String sql) throws SQLException
 
 ```java
 int i=statement.executeUpdate("insert into student(name,age) values ('小明',18)");
-System.out.println("生效行数，+i);
+System.out.println("生效行数，"+i);
 ```
 
 ![QQ_1722335370807](https://oss.itbaima.cn/internal/markdown/2024/07/30/jN571UbaGpmzoBR.png)
@@ -288,7 +288,7 @@ boolean execute(String sql) throws SQLException;
 
 ```java
 boolean result=statement.execute("select * from student");
-System.out.println(result ?"存在结果集:"不存在结果集");
+System.out.println(result ? "存在结果集" : "不存在结果集");
 ```
 
 如果我们执行的是一个DQL语句，就会得到结果集，结果集可以通过getResultSet方法获取：
@@ -428,7 +428,7 @@ public record Account(int id,String name,String password){
 try(Connection connection=DriverManager.getConnection("jdbc:mysql://localhost:3306/study","root","123456");
    Statement statement=connection.createStatement();
    Scanner sc=new Scanner(System.in)){
-    System.out.println("请输入用户名，);
+    System.out.println("请输入用户名，");
     String username=sc.nextLine();
     System.out.println("请输入密码：");
     String password=sc.nextLine();
@@ -488,7 +488,7 @@ PreparedStatement ps=connection.preparedStatement("select * from account where n
 try(Connection connection=DriverManager.getConnection("jdbc:mysql://localhost:3306/study","root","123456");
    PreparedStatement ps=connection.preparedStatement("select * from account where name = ? and password = ?")
    Scanner sc=new Scanner(System.in)){
-    System.out.println("请输入用户名，);
+    System.out.println("请输入用户名，");
     ps.setString(1,sc.nextLine());  //我们需要手动条件set方法填入参数到对应的位置中
     System.out.println("请输入密码：");
     ps.setString(2.sc.nextLine());
@@ -537,8 +537,6 @@ statement.executeUpdate("insert into user (name, age) values ('小强', 18)");
 ```
 
 ![QQ_1722421744878](https://oss.itbaima.cn/internal/markdown/2024/07/31/QOxKItqvPiM5C7L.png)
-
-
 
 我们尝试在最后进行一次`commit()`操作即可正常保存：
 

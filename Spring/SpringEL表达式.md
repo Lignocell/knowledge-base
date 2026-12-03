@@ -171,7 +171,7 @@ System.out.println(exp.getValue());
 ```java
 @Component
 public class Student {
-    public Map<String, String> map = Map.of("test", "你干嘛);
+    public Map<String, String> map = Map.of("test", "你干嘛");
     public List<String> list = List.of("AAA", "BBB", "CCC");
 }
 ```

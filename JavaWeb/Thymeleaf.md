@@ -1,4 +1,4 @@
-﻿# Thymeleaf
+# Thymeleaf
 
 虽然JSP为我们提供了便捷，但是缺点显而易见，那么，有没有那种即能实现模板，又能实现前后端分离的模板引擎呢：
 
@@ -128,7 +128,7 @@ protected void doGet(HttpServletRequest req, HttpServeltResponse resp) throws Se
 protected void doGet(HttpServletRequest req, HttpServeltResponse resp) throws ServletException,IOException{
     Context context=new Context();
     context.setVariable("url","http://n.sing.cn/123343453.jpg");  //向容器内添加url图片地址
-    context.seVariable("alt","图片加载失败);  //如果加载不出来，替换为。。。
+    context.seVariable("alt","图片加载失败");  //如果加载不出来，替换为。。。
     engine.process("test.html",context,resp.getWriter());
 }
 ```

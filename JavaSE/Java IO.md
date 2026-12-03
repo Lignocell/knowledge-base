@@ -2,13 +2,16 @@
 
 所谓IO，其实就是输入和输出。
 首先，我们先来学习读取文件。
+
 ## 文件字节流
+
 第一步，我们先来学习`FileInputStream`，我们可以通过它来获取文件的输入流：
 ```java
 public static void main(String[] args){
     try{  //注意，对于IO的使用很有可能会引起异常，所以我们将其放入trycatch中，以便处理
         FileInputStream fis=new FileInputStream("路径");
-        //路径支持相对路径和绝对路径    }catch(FileNotFoundException e){
+        //路径支持相对路径和绝对路径
+    }catch(FileNotFoundException e){
         e.printStackTrace();
     }
 }
@@ -17,7 +20,9 @@ public static void main(String[] args){
 相对路径是在当前运行目录下的路径（即哪个目录运行java程序）下寻找文件，而绝对路径是在根目录下寻找文件。
 路径分割符为`/` `\\`，在windows下
 ```
-C://Users/lbw/nb  //这个是绝对路径test/test  //这个是相对路径```
+C://Users/lbw/nb  //这个是绝对路径
+test/test  //这个是相对路径
+```
 
 在使用了流之后，必须要关闭这个流来完成对于流的释放，否则资源会被占用。
 ```java
@@ -41,7 +46,8 @@ public static void main(String[] args){
 ```java
 public static void main(String[] args){
     try(FileInputStream fis=new FileInputStream("路径")){  //直接在try()中定义要在之后释放的资源        
-    }catch(IOException e){  //这里变成IOException是因为调用和close()要用到，而FileNotFoundException()是IOException的子类        e.printStackTrace();
+    }catch(IOException e){  //这里变成IOException是因为调用和close()要用到，而FileNotFoundException()是IOException的子类
+        e.printStackTrace();
     }
     //无需再编写finally语句块，因为在最后自动帮我们调用了close()
 }
@@ -51,7 +57,8 @@ public static void main(String[] args){
 ```java
 public static void main(String[] args){
     try(FileInputStream fis=new FileInputStream("test.txt")){
-        System.out.println((char)fis.read());  //读取一个字节的数据，英文占一个字节，中文占两个字节        System.out.println(fis.read());  //如果内容已经被读完了，那么读取后会返回-1
+        System.out.println((char)fis.read());  //读取一个字节的数据，英文占一个字节，中文占两个字节
+        System.out.println(fis.read());  //如果内容已经被读完了，那么读取后会返回-1
     }catch(IOException e){
         e.printStackTrace();
     }
@@ -92,7 +99,8 @@ public static void main(String[] args){
     //test.txt:abcd
     try(FileInputStream fis=new FileInputStream("test.txt")){
         byte[]bb=new byte[fis.available()]; //提前制作一个数组，准备好合适的容量
-        System.out.println(fis.read(bb));  //一次性读取全部内容（返回值时读取的字节数）        System.out.println(new String(bb));  //通过String的构造方法得到字符串
+        System.out.println(fis.read(bb));  //一次性读取全部内容（返回值时读取的字节数）
+        System.out.println(new String(bb));  //通过String的构造方法得到字符串
     }catch(IOException e){
         e.printStackTrace();
     }
@@ -102,7 +110,8 @@ public static void main(String[] args){
 也可以控制读取的数量:
 
 ```java
-System.out.println(fis.read(bb,1,2));  //第二个参数是从给定数组的哪个位置存放内容，第三个参数是读取流中的字节数```
+System.out.println(fis.read(bb,1,2));  //第二个参数是从给定数组的哪个位置存放内容，第三个参数是读取流中的字节数
+```
 
 注意：一次性读取与单个读取一样，当没有数据可读时，返回-1.
 
@@ -113,7 +122,8 @@ public static void main(String[] args){
     //test.txt:abcd
     try(FileInputStream fis=new FileInputStream("test.txt")){
         System.out.println(fis.skip(1));
-        System.out.println((char)fis.read());  //跳过了一个字节    }catch(IOException e){
+        System.out.println((char)fis.read());  //跳过了一个字节
+    }catch(IOException e){
         e.printStackTrace();
     }
 }
@@ -138,7 +148,9 @@ public static void main(String[] args){
     try(FileOutputStream fos=new FileOutputStream("test.txt")){
         fos.write("C");  //同read一样，直接向文件中写入内容
         fos.write("lbwnb".getBytes());  //将字符串转为byte数组然后写入文件
-        fos.write("lbwnb".getBytes(),0,1);  //同上（输入流）        fos.flush();  //由于内部的缓存机制，write不会立刻写入所有数据，如果想要立刻看到效果，那么可以使用flush进行刷新来保证已经全部写入    }catch(IOException e){
+        fos.write("lbwnb".getBytes(),0,1);  //同上（输入流）
+        fos.flush();  //由于内部的缓存机制，write不会立刻写入所有数据，如果想要立刻看到效果，那么可以使用flush进行刷新来保证已经全部写入
+    }catch(IOException e){
         e.printStackTrace();
     }
 }
@@ -148,7 +160,9 @@ public static void main(String[] args){
 
 ```java
 public static void main(String[] args){
-    try(FileOutputStream fos=new FileOutputStream("test.txt",true)){  //true表示开启追加模式        fos.write("lb".getBytes());  //现在就是追加东西，而不是覆盖        fos.flush();
+    try(FileOutputStream fos=new FileOutputStream("test.txt",true)){  //true表示开启追加模式
+        fos.write("lb".getBytes());  //现在就是追加东西，而不是覆盖
+        fos.flush();
     }catch(IOException e){
         e.printStackTrace();
     }
@@ -161,7 +175,8 @@ public static void main(String[] args){
 public static void main(String[] args){
     try(FileInputStream fis=new FileInputStream("input.txt");
        FileOutputStream fos=new FileOutputStream("output.txt")){  //可以写入多个，用分号隔开
-        byte[] bb=new byte[10];  //使用长度为10的byte做传输媒介        int temp;  //存储本地读取的字节数
+        byte[] bb=new byte[10];  //使用长度为10的byte做传输媒介
+        int temp;  //存储本地读取的字节数
         while(temp=fis.read("input.text")!=-1){
             fos.write(bb,0,temp);
         }
@@ -172,11 +187,14 @@ public static void main(String[] args){
 ```
 
 ## 文件字符流
+
 字符流不同于字节，字符流只适用于以一个具体的字符进行读取，因此，它只适合读取纯文本的文件，其他类型的文件可能不适用：
 ```java
 public static void main(String[] args){
     try(FileReader fr=new FileReader("test.txt")){
-        fr.skip(1);  //现在跳过的是一个字符，而不是一个字节        System.out.println((char)fr.read());  //现在读取的是字符，因此，中文也可以读到    }catch(IOException e){
+        fr.skip(1);  //现在跳过的是一个字符，而不是一个字节
+        System.out.println((char)fr.read());  //现在读取的是字符，因此，中文也可以读到
+    }catch(IOException e){
         e.printStackTrace();
     }
 }
@@ -199,7 +217,9 @@ public static void main(String[] args){
 ```java
 public static void main(String[] args){
     try(FileWriter fw=new FileWriter("test.txt")){
-        fw.getEncoding();  //获取编码（比如说UTF-8）等信息        fw.write('a');        fw.append('b');  //和write一样        fw.flush();
+        fw.getEncoding();  //获取编码（比如说UTF-8）等信息
+        fw.write('a');        fw.append('b');  //和write一样
+        fw.flush();
     }catch(IOException e){
         e.printStackTrace();
     }
@@ -249,6 +269,7 @@ try(FileInputStream fis=new FileInputStream(ff)){
 ```
 
 ## 缓冲流
+
 使用普通的文件流虽然快捷，但是每次都需要从外部的I/O设备去读取数据，速度不快，此时我们可以使用缓存流来进行传输。
 所谓缓冲流，就是先将一部分数据提前存入缓冲区，下次读取时，如果缓冲区存在该数据，无需请求外部设备，同理，当向外部设备写入数据时，也是由缓冲区先进行处理：![image-20221004125755217](https://oss.itbaima.cn/internal/markdown/2022/10/04/S8O61JP2lqKTzjd.png)
 
@@ -256,18 +277,20 @@ try(FileInputStream fis=new FileInputStream(ff)){
 ```java
 public static void main(String[] args){
     try(BufferedInputStream bis=new BufferedInputStream(new FileInputStream("test.txt"))){
-        System.out.println((char)bis.read());  //操作和原来的流一样    }catch(IOException e){
+        System.out.println((char)bis.read());  //操作和原来的流一样
+    }catch(IOException e){
         e.printStackTrace();
     }
 }
 ```
 
-实际上，进行I/O处理时，并不是BufferedInputStream，而是FileInputStream，而BufferedInputStream虽然有同样的方法，但实际上先是做了一些处理，才调用了FileInputStream来进行IO操作，这种方式被称为**装饰者模式*，在学习设计模式时会具体讲解；我们可以观察一下它的close源码：
+实际上，进行I/O处理时，并不是BufferedInputStream，而是FileInputStream，而BufferedInputStream虽然有同样的方法，但实际上先是做了一些处理，才调用了FileInputStream来进行IO操作，这种方式被称为**装饰者模式**，在学习设计模式时会具体讲解；我们可以观察一下它的close源码：
 ```java
 public void close() throws IOException {
     byte[] buffer;
     while ( (buffer = buf) != null) {
-        if (bufUpdater.compareAndSet(this, buffer, null)) {  //CAS无锁算法，并发会用到，暂时不需要了            InputStream input = in;
+        if (bufUpdater.compareAndSet(this, buffer, null)) {  //CAS无锁算法，并发会用到，暂时不需要了
+            InputStream input = in;
             in = null;
             if (input != null)
                 input.close();
@@ -415,15 +438,18 @@ BufferedReader处理纯文本文件时就更加方便了，BufferedWriter在处�
 public static void main(String[] args) {
     try (BufferedWriter reader = new BufferedWriter(new FileWriter("output.txt"))){
         reader.newLine();   //使用newLine进行换行
-        reader.write("汉堡做滴彳亍不彳亍);   //可以直接写入一个字符串
-      	reader.flush();   //清空缓冲区    }catch (IOException e) {
+        reader.write("汉堡做滴彳亍不彳亍");   //可以直接写入一个字符串
+        reader.flush();   //清空缓冲区
+    }catch (IOException e) {
         e.printStackTrace();
     }
 }
 ```
 
 合理使用缓冲流，可以大大提高我们程序的运行效率，只不过现在初学阶段，很少会有机会接触到实际的应用场景。
+
 ## 转换流
+
 有时我们会遇到一个麻烦的问题，我们在读取时是一个个字符串或者字符，但是在向OutputStream中输出时，它只支持byte类型，进行数据转换会很麻烦，那么我们该如何解决这个问题：
 
 ```java
@@ -440,7 +466,8 @@ public static void main(String[] args){
 
 ```java
 public static void main(String[] args) {
-    try(InputStreamReader reader = new InputStreamReader(new FileInputStream("test.txt"))){  //虽然给定的是FileInputStream，但是现在支持以Reader的方式进行读取        System.out.println((char) reader.read());
+    try(InputStreamReader reader = new InputStreamReader(new FileInputStream("test.txt"))){  //虽然给定的是FileInputStream，但是现在支持以Reader的方式进行读取
+        System.out.println((char) reader.read());
     }catch (IOException e){
         e.printStackTrace();
     }
@@ -448,9 +475,13 @@ public static void main(String[] args) {
 ```
 
 InputStreamReader和OutputStreamWriter本质也是Reader和Writer，因此可以直接放入BufferedReader来实现更加方便的操作。
+
 ## 打印流
+
 - 打印流其实我们一开始就在使用`System.out`就是一个打印流，PrintStream也继承自FilterOutputStream(同缓冲流一样
-- 它存在自动刷新机制，也就是说在导入数据和自动调用flush()。- PrintStream也永远不会抛出异常，而是使用内部检查机制`checkError()`方法进行错误检查。- 最方便的是，他能以格式化任意形式，将数据以字符串的形式写入到输出流。
+- 它存在自动刷新机制，也就是说在导入数据和自动调用flush()。
+- PrintStream也永远不会抛出异常，而是使用内部检查机制`checkError()`方法进行错误检查。
+- 最方便的是，他能以格式化任意形式，将数据以字符串的形式写入到输出流。
 ```java
 public final static PrintStream out = null;
 ```
@@ -499,6 +530,7 @@ public static void main(String[] args) throws FileNotFoundException {
 ```
 
 ## 数据流
+
 数据流DataInputStream同样是FilterInputStream的子类，同样采用装饰者模式，最大的不同是它支持基本数据类型的直接读取：
 
 ```java
@@ -524,7 +556,9 @@ public static void main(String[] args) {
 ```
 
 注意，写入的是二进制数据，并不是写入的字符串，使用DataInputStream可以读取，一般他们是配合一起使用的。
+
 ## 对象流
+
 既然基本数据类型能够读取和写入基本数据类型，那么能否将对象也支持呢？ObjectOutputStream不仅支持基本数据类型，通过对对象的序列化操作，以某种格式保存对象，来支持对象类型的IO，注意：它不是继承自FilterInputStream的。                       
 
 ```java
@@ -605,4 +639,3 @@ static class People implements Serializable{
 ```
 
 其实我们可以看到，在一些JDK内部的源码中，也存在大量的transient关键字，使得某些属性不参与序列化，取消这些不必要保存的属性，可以节省数据空间占用以及减少序列化时间。
-

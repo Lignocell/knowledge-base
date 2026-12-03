@@ -1,4 +1,4 @@
-﻿# 前后端分离（基于Token）
+# 前后端分离（基于Token）
 
 基于Token的前后端分离主打无状态，无状态服务是指在处理请求时，服务本身不会维持任何与请求相关的状态信息。每个请求被视为独立的、自包含的操作，服务只关注处理请求本身，而不关心前后请求之间的状态变化。也就是说，用户在发起请求时，服务器不会记录其信息，而是通过用户携带的Token信息来判断是哪一个用户：
 
@@ -18,13 +18,11 @@
 
 在认识Token前后端分离之前，我们需要先学习最常见的JWT令牌，官网：[https://jwt.io](https://jwt.io/)
 
-JSON Web Token令牌是一个开放标准（[RFC 7519](https://tools.ietf.org/html/rfc7519)），它定义了一种紧凑和自成一体的方式，用于在各方之间作为JSON对象安全地传输信息。这些信息可以被验证和信任，因为它是数字签名的。JWT可以使用密钥（使用HMAC算法）或使用**RSA 或 ECDSA进行公钥/私钥对进行签名。
+JSON Web Token令牌是一个开放标准（[RFC 7519](https://tools.ietf.org/html/rfc7519)），它定义了一种紧凑和自成一体的方式，用于在各方之间作为JSON对象安全地传输信息。这些信息可以被验证和信任，因为它是数字签名的。JWT可以使用密钥（使用HMAC算法）或使用**RSA 或 ECDSA** 进行公钥/私钥对签名。
 
 JWT令牌的格式如下：
 
 ![image-20230307000004710](https://oss.itbaima.cn/internal/markdown/2023/03/07/Xu8lxYhKoJNr6it.png)
-
-
 
 一个JWT由三部分组成：标头（Header）Header)、有效载荷（Payload）Payload)和签名（Signature）Signature)。在传输的时候，会将JWT的前两部分分别进行Base 64编码后用`.`进行连接形成最终需要传输的字符串。
 
@@ -34,7 +32,7 @@ JWT令牌的格式如下：
 
 先补充一下基础知识：
 
-- **Base64，* 就是包括小写字母a-z、大写字母A-Z、数字0-9、符号+"、/"一共64个字符的字符集（末尾还有1个或多个`=`用来凑够字节数），任何的符号都可以转换成这个字符集中的字符，这个转换过程就叫做Base64编码，编码之后会生成只包含上述64个字符的字符串。相反，如果需要原本的内容，我们也可以进行Base64解码，回到原有的样子。
+- **Base64，** 就是包括小写字母a-z、大写字母A-Z、数字0-9、符号+"、/"一共64个字符的字符集（末尾还有1个或多个`=`用来凑够字节数），任何的符号都可以转换成这个字符集中的字符，这个转换过程就叫做Base64编码，编码之后会生成只包含上述64个字符的字符串。相反，如果需要原本的内容，我们也可以进行Base64解码，回到原有的样子。
 
 	```java
 	public void test(){
@@ -452,7 +450,7 @@ private void onLogoutSuccess(HttpServletRequest request,
                 return;
             }
         }
-        writer.write(RestBean.failure(400, "退出登录失败).asJsonString());
+        writer.write(RestBean.failure(400, "退出登录失败").asJsonString());
 }
 ```
 

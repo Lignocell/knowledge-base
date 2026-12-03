@@ -1,4 +1,4 @@
-﻿# Docker技术
+# Docker技术
 
 Docker官网，https://www.docker.com
 
@@ -310,13 +310,9 @@ docker build -t ubuntu-java-file .
 
 ![image-20220701155812315](https://oss.itbaima.cn/internal/markdown/2022/07/01/foLHIZScQ1KVbvC.png)
 
-
-
 最后成功安装，会出现在本地：
 
 ![image-20220701155847721](https://oss.itbaima.cn/internal/markdown/2022/07/01/95ueUgyaTcrz6Mi.png)
-
-
 
 可以看到安装出来的大小跟我们之前的是一样的，因为做的事情是一模一样的。
 
@@ -596,8 +592,6 @@ systemctl start nginx
 
 ![image-20220702201348722](https://oss.itbaima.cn/internal/markdown/2022/07/02/WTn9OMYmLZJXtBz.png)
 
-
-
 成功访问到另一个容器中的Nginx服务器。
 
 ### 容器外部网络
@@ -813,23 +807,15 @@ docker build -t data .
 
 ![image-20220703153109650](https://oss.itbaima.cn/internal/markdown/2022/07/03/M7jxBUsApKtgzku.png)
 
-
-
 现在我们运行一个容器看看：
 
 ![image-20220703153343461](https://oss.itbaima.cn/internal/markdown/2022/07/03/SUg32jlwMcY7Btp.png)
-
-
 
 可以看到所有的文件都自动解压出来了（除了中文文件名称乱码了之外，不过无关紧要）我们退出容器，可以看到数据卷列表中新增了我们这个容器需要使用的：
 
 ![image-20220703153514730](https://oss.itbaima.cn/internal/markdown/2022/07/03/m6VCIbXyMxt3ilT.png)
 
- 
-
 ![image-20220703153542739](https://oss.itbaima.cn/internal/markdown/2022/07/03/KyLUic5r6oW4HDx.png)
-
-
 
 这个位置实际上就是数据存放在当前主机上的位置了，不过是由Docker进行管理而不是我们自定义的。现在我们就可以创建一个新的容器直接继承了：
 
@@ -859,7 +845,7 @@ docker logs test
 docker attach 容器id/名称
 ```
 
-运行后，就会切换到容器内的终端，如果想要退出，请使用ctrl+p然后ctrp+q，*不准**使用ctrl+c，这样会终止掉Docker运行的Java程序。
+运行后，就会切换到容器内的终端，如果想要退出，请使用ctrl+p然后ctrp+q，**不准**使用ctrl+c，这样会终止掉Docker运行的Java程序。
 
 我们也可以使用`exec`命令来在容器中启动一个新的终端或是在容器中执行命令：
 
@@ -1042,8 +1028,6 @@ OK，开启成功，我们可以直接登录后台面板：https://IP:9443/。
 
 ![image-20220702155637366](https://oss.itbaima.cn/internal/markdown/2022/07/02/mukzgvnWZyrxeaM.png)
 
-
-
 ![image-20220702155703962](https://oss.itbaima.cn/internal/markdown/2022/07/02/E3vy1MKPAr5OJtW.png)
 
 进入后就需要我们进行注册了，这里我们只需输入两次密码即可，默认用户名就是admin，填写完成后，我们就可以开始使用了：
@@ -1053,7 +1037,5 @@ OK，开启成功，我们可以直接登录后台面板：https://IP:9443/。
 点击Get Started即可进入到管理页面，我们可以看到目前有一个本地的Docker服务器正在运行：
 
 ![image-20220702160328972](https://oss.itbaima.cn/internal/markdown/2022/07/02/OUTrAEmwsNoSG8Y.png)
-
-
 
 我们可以点击进入，进行详细地管理，不过唯一缺点就是没中文，挺难受的，也可以使用非官方的汉化版本：https://hub.docker.com/r/6053537/portainer-ce。

@@ -313,8 +313,6 @@ public static void main(String[] args) {
 
 ![image-20241119162858366](https://oss.itbaima.cn/internal/markdown/2024/11/19/hxT1lJDQgBGOSHf.png)
 
-
-
 我们之前还讲解了多模块项目，那么多模块下父项目存在一个`packing`打包类型标签，所有的父级项目的`packing`都为`pom`，`packing`默认是`jar`类型，如果不作配置，maven会将该项目打成jar包：
 
 ```xml
